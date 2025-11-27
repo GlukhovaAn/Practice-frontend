@@ -87,7 +87,7 @@ export default function Login() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Digite seu nome de usuário"
+                  placeholder="Введите свое имя пользователя."
                 />
               </div>
 

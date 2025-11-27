@@ -115,7 +115,7 @@ export default function Register() {
                     required
                     value={formData.firstName}
                     onChange={(e) => handleChange("firstName", e.target.value)}
-                    placeholder="Seu nome"
+                    placeholder="Ваше имя"
                   />
                 </div>
                 <div>

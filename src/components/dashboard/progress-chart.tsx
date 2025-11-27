@@ -96,7 +96,7 @@ export function ProgressChart() {
     return (
       <Card className="mt-8">
         <CardHeader>
-          <CardTitle>Progresso dos Cursos</CardTitle>
+          <CardTitle>Прогресс курса</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="h-64 flex items-center justify-center">
@@ -122,13 +122,13 @@ export function ProgressChart() {
     <Card className="mt-8">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Progresso dos Cursos</CardTitle>
+          <CardTitle>Прогресс курса</CardTitle>
           <Select value={selectedCourseId} onValueChange={setSelectedCourseId}>
             <SelectTrigger className="w-64">
               <SelectValue placeholder="Selecione um curso" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todos os Cursos</SelectItem>
+              <SelectItem value="all">Все курсы</SelectItem>
               {courses?.map((course) => (
                 <SelectItem key={course.id} value={course.id.toString()}>
                   {course.title}
@@ -144,7 +144,7 @@ export function ProgressChart() {
             <TabsTrigger value="performance">
               Performance dos Alunos
             </TabsTrigger>
-            <TabsTrigger value="status">Status dos Alunos</TabsTrigger>
+            <TabsTrigger value="status">Статус студента</TabsTrigger>
           </TabsList>
 
           <TabsContent value="performance" className="space-y-4">

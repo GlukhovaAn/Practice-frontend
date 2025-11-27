@@ -116,14 +116,14 @@ export function RecentActivity() {
                   <div className="flex items-center gap-2">
                     <Filter className="h-4 w-4" />
                     {selectedCourse === "all"
-                      ? "Todos os cursos"
+                      ? "Статус студента"
                       : courses.find((c) => c.id.toString() === selectedCourse)
                           ?.title || "Curso"}
                   </div>
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Todos os cursos</SelectItem>
+                <SelectItem value="all">Статус студента</SelectItem>
                 {courses.map((course: any) => (
                   <SelectItem key={course.id} value={course.id.toString()}>
                     {course.title}
@@ -137,8 +137,8 @@ export function RecentActivity() {
       <CardContent>
         {!activities || activities.length === 0 ? (
           <p className="text-muted-foreground text-sm">
-            Nenhuma atividade recente{" "}
-            {selectedCourse !== "all" ? "neste curso" : "nos seus cursos"}.
+            Нет недавней активности{" "}
+            {selectedCourse !== "all" ? "neste curso" : "в их курсах"}.
           </p>
         ) : (
           <div className="space-y-4">
@@ -152,21 +152,21 @@ export function RecentActivity() {
                   {activity.type === "enrollment" ? (
                     <>
                       <p className="text-sm">
-                        <span className="font-medium">Nova matrícula:</span>{" "}
+                        <span className="font-medium">Новая регистрация:</span>{" "}
                         <span className="text-secondary-foreground">
                           {activity.studentName}
                         </span>{" "}
-                        se matriculou
+                        зачислен
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Curso: {activity.courseName}
+                        Курсы: {activity.courseName}
                       </p>
                     </>
                   ) : (
                     <>
                       <p className="text-sm">
                         <span className="font-medium">
-                          Atividade concluída:
+                        Действие выполнено:
                         </span>{" "}
                         <span className="text-primary">
                           {activity.noteTitle}
@@ -179,7 +179,7 @@ export function RecentActivity() {
                         </span>
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Curso: {activity.courseName}
+                        Курсы: {activity.courseName}
                       </p>
                     </>
                   )}

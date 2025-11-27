@@ -31,10 +31,10 @@ export default function Dashboard() {
           {/* Welcome Section */}
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-2">
-              Bem-vindo de volta, {user?.firstName}!
+              Добро пожаловать, {user?.firstName}!
             </h2>
             <p className="text-gray-600">
-              Aqui está um resumo das suas atividades recentes na plataforma.
+            Ниже представлен обзор вашей недавней активности на платформе.
             </p>
           </div>
 

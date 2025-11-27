@@ -52,16 +52,16 @@ export default function Profile() {
     },
     onSuccess: () => {
       toast({
-        title: "Perfil atualizado!",
-        description: "Suas informações foram salvas com sucesso.",
+        title: "Профиль обновлен!",
+        description: "Ваша информация успешно сохранена.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
     },
     onError: (error) => {
       toast({
-        title: "Erro ao atualizar perfil",
+        title: "Ошибка обновления профиля.",
         description: error.message,
-        variant: "destructive",
+        variant: "разрушительный",
       });
     },
   });
@@ -75,16 +75,16 @@ export default function Profile() {
     },
     onSuccess: () => {
       toast({
-        title: "Avatar atualizado!",
-        description: "Sua foto de perfil foi alterada com sucesso.",
+        title: "Обновленный аватар!",
+        description: "Ваша фотография профиля была успешно изменена.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
     },
     onError: (error) => {
       toast({
-        title: "Erro ao enviar avatar",
+        title: "Ошибка отправки аватарки.",
         description: error.message,
-        variant: "destructive",
+        variant: "разрушительный",
       });
     },
   });
@@ -100,8 +100,8 @@ export default function Profile() {
     },
     onSuccess: () => {
       toast({
-        title: "Senha alterada!",
-        description: "Sua senha foi alterada com sucesso.",
+        title: "Пароль изменен!",
+        description: "Ваш пароль успешно изменен.",
       });
       setPasswordData({
         currentPassword: "",
@@ -111,9 +111,9 @@ export default function Profile() {
     },
     onError: (error) => {
       toast({
-        title: "Erro ao alterar senha",
+        title: " Ошибка при смене пароля.",
         description: error.message,
-        variant: "destructive",
+        variant: "разрушительный",
       });
     },
   });
@@ -135,18 +135,18 @@ export default function Profile() {
 
     if (passwordData.newPassword !== passwordData.confirmPassword) {
       toast({
-        title: "Erro de validação",
-        description: "A nova senha e a confirmação não coincidem.",
-        variant: "destructive",
+        title: "Ошибка проверки",
+        description: "Новый пароль и подтверждение не совпадают.",
+        variant: "разрушительный",
       });
       return;
     }
 
     if (passwordData.newPassword.length < 6) {
       toast({
-        title: "Erro de validação",
-        description: "A nova senha deve ter pelo menos 6 caracteres.",
-        variant: "destructive",
+        title: "Ошибка проверки",
+        description: "Новый пароль должен быть длиной не менее 6 символов.",
+        variant: "разрушительный",
       });
       return;
     }
@@ -185,14 +185,14 @@ export default function Profile() {
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <main className="flex-1 lg:ml-64">
-        <Header title="Perfil" onMenuClick={() => setSidebarOpen(true)} />
+        <Header title="Профиль" onMenuClick={() => setSidebarOpen(true)} />
 
         <div className="p-4 sm:p-6 lg:p-8">
           <div className="max-w-4xl mx-auto space-y-8">
             {/* Profile Header */}
             <div className="text-center">
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                Meu Perfil
+              Мой профиль
               </h1>
               <p className="text-gray-600">
              
@@ -204,9 +204,9 @@ export default function Profile() {
               <div className="lg:col-span-1">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Foto do Perfil</CardTitle>
+                    <CardTitle>Фотография профиля</CardTitle>
                     <CardDescription>
-                      Atualize sua foto de perfil
+                    Обновите фотографию своего профиля.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
@@ -261,7 +261,7 @@ export default function Profile() {
                     <div className="flex items-center space-x-3">
                       <User className="w-5 h-5 text-gray-400" />
                       <div>
-                        <p className="text-sm text-gray-500">Nome de usuário</p>
+                        <p className="text-sm text-gray-500">Персональная информация</p>
                         <p className="font-medium">{user?.username}</p>
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export default function Profile() {
               <div className="lg:col-span-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Informações Pessoais</CardTitle>
+                    <CardTitle>Персональная информация</CardTitle>
                     <CardDescription>
                    
                     </CardDescription>
@@ -298,7 +298,7 @@ export default function Profile() {
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <Label htmlFor="firstName">Nome</Label>
+                          <Label htmlFor="firstName">Имя</Label>
                           <Input
                             id="firstName"
                             type="text"
@@ -309,11 +309,11 @@ export default function Profile() {
                                 firstName: e.target.value,
                               })
                             }
-                            placeholder="Seu nome"
+                            placeholder="Ваше имя"
                           />
                         </div>
                         <div>
-                          <Label htmlFor="lastName">наоборот</Label>
+                          <Label htmlFor="lastName">Фамилия</Label>
                           <Input
                             id="lastName"
                             type="text"
@@ -324,7 +324,7 @@ export default function Profile() {
                                 lastName: e.target.value,
                               })
                             }
-                            placeholder="Seu sobrenome"
+                            placeholder="Ваша фамилия"
                           />
                         </div>
                       </div>
@@ -338,7 +338,7 @@ export default function Profile() {
                           onChange={(e) =>
                             setFormData({ ...formData, email: e.target.value })
                           }
-                          placeholder="seu..email.com"
+                          placeholder="имя..email.com"
                         />
                       </div>
 
@@ -354,7 +354,7 @@ export default function Profile() {
                               username: e.target.value,
                             })
                           }
-                          placeholder="Nome de usuário"
+                          placeholder="Имя пользователя"
                         />
                       </div>
 
@@ -364,8 +364,8 @@ export default function Profile() {
                           disabled={updateProfileMutation.isPending}
                         >
                           {updateProfileMutation.isPending
-                            ? "Salvando..."
-                            : "Salvar Alterações"}
+                            ? "SСохранение..."
+                            : "Сохранить изменения"}
                         </Button>
                       </div>
                     </form>
@@ -383,7 +383,7 @@ export default function Profile() {
                   <CardContent>
                     <form onSubmit={handlePasswordSubmit} className="space-y-4">
                       <div>
-                        <Label htmlFor="currentPassword">Senha Atual</Label>
+                        <Label htmlFor="currentPassword">Текущий пароль</Label>
                         <Input
                           id="currentPassword"
                           type="password"
@@ -394,7 +394,7 @@ export default function Profile() {
                               currentPassword: e.target.value,
                             })
                           }
-                          placeholder="Digite sua senha atual"
+                          placeholder="Введите ваш текущий пароль."
                           required
                         />
                       </div>
@@ -411,7 +411,7 @@ export default function Profile() {
                               newPassword: e.target.value,
                             })
                           }
-                          placeholder="Digite a nova senha"
+                          placeholder="Введите новый парольa"
                           required
                           minLength={6}
                         />
@@ -431,7 +431,7 @@ export default function Profile() {
                               confirmPassword: e.target.value,
                             })
                           }
-                          placeholder="Confirme a nova senha"
+                          placeholder="Подтвердите новый пароль."
                           required
                           minLength={6}
                         />
@@ -444,8 +444,8 @@ export default function Profile() {
                           variant="outline"
                         >
                           {changePasswordMutation.isPending
-                            ? "Alterando..."
-                            : "Alterar Senha"}
+                            ? "Изменение..."
+                            : "Изменить пароль"}
                         </Button>
                       </div>
                     </form>

@@ -30,7 +30,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   const navigation = [
     { name: "Проекты", href: "/courses", icon: Book },
-    { name: "Форум", href: "/forum", icon: MessageSquare },
     ...(user?.role === "admin"
       ? [{ name: "Управление пользователями", href: "/users", icon: UserCog }]
       : []),
@@ -86,7 +85,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             </div>
             <div>
               <h1 className="text-xl font-bold text-gray-900">EduCollab</h1>
-              <p className="text-sm text-gray-500">Aprendizado Colaborativo</p>
+              <p className="text-sm text-gray-500">Совместное обучение</p>
             </div>
           </div>
         </div>
@@ -150,7 +149,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 <Link href="/profile">
                   <div className="nav-item flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
                     <Settings className="w-5 h-5" />
-                    <span>Configurações</span>
+                    <span>Настройки</span>
                   </div>
                 </Link>
               </li>
@@ -164,7 +163,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   }}
                 >
                   <LogOut className="w-5 h-5" />
-                  <span>Sair</span>
+                  <span>Выйти</span>
                 </Button>
               </li>
             </ul>
